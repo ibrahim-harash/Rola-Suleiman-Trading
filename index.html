@@ -4,21 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>رولا سليمان للتجارة | الروابط الرسمية</title>
+    <meta name="description" content="المنصة الرسمية لرولا سليمان للتجارة - جميع روابط التواصل في مكان واحد">
 
-    <!-- وسوم المعاينة للواتساب والفيسبوك (Open Graph) -->
+    <!-- وسوم المعاينة للواتساب والفيسبوك -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="رولا سليمان للتجارة">
     <meta property="og:title" content="رولا سليمان للتجارة | الروابط الرسمية">
-    <meta property="og:description" content="أهلاً بكم في المنصة الرسمية لرولا سليمان للتجارة - جميع روابط التواصل في مكان واحد">
+    <meta property="og:description" content="المنصة الرسمية لرولا سليمان للتجارة - جميع روابط التواصل في مكان واحد">
     <meta property="og:url" content="https://ibrahim-harash.github.io/Rola-Suleiman/">
     <meta property="og:image" content="https://ibrahim-harash.github.io/Rola-Suleiman/rs.jpg">
     <meta property="og:image:secure_url" content="https://ibrahim-harash.github.io/Rola-Suleiman/rs.jpg">
     <meta property="og:image:type" content="image/jpeg">
 
-    <!-- منع تخزين الكاش القديم -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="رولا سليمان للتجارة | الروابط الرسمية">
+    <meta name="twitter:description" content="المنصة الرسمية لرولا سليمان للتجارة - جميع روابط التواصل في مكان واحد">
+    <meta name="twitter:image" content="https://ibrahim-harash.github.io/Rola-Suleiman/rs.jpg">
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -63,7 +64,7 @@
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
             padding: 20px;
             text-align: center;
         }
@@ -99,6 +100,31 @@
             color: var(--text-muted);
             font-size: 15px;
             margin-top: 6px;
+        }
+
+        /* شريط التحميل بدون أرقام */
+        .loader-track {
+            width: 190px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .loader-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #94a3b8 0%, #ffffff 50%, #cbd5e1 100%);
+            border-radius: 999px;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+            animation: loadProgress 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes loadProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
         }
 
         @keyframes pulseScale {
@@ -226,6 +252,9 @@
         <img src="rs.jpg" alt="شعار رولا سليمان للتجارة" class="splash-logo">
         <div class="splash-title">رولا سليمان للتجارة</div>
         <div class="splash-sub">أهلاً وسهلاً بكم</div>
+        <div class="loader-track">
+            <div class="loader-fill"></div>
+        </div>
     </div>
 
     <div class="container">
@@ -268,12 +297,9 @@
     </div>
 
     <script>
-        // إخفاء شاشة الترحيب تلقائياً بعد 1.8 ثانية
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('welcomeSplash').classList.add('hidden');
-            }, 1800);
-        });
+        setTimeout(() => {
+            document.getElementById('welcomeSplash').classList.add('hidden');
+        }, 2100);
     </script>
 
 </body>
