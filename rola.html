@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ليمار | الروابط الرسمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.09);
+            --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(234, 88, 12, 0.12) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+        }
+
+        /* شاشة الترحيب */
+        .welcome-splash {
+            position: fixed;
+            inset: 0;
+            background: #0b0f19;
+            background-image: radial-gradient(circle at center, rgba(245, 158, 11, 0.15) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .welcome-splash.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-logo {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f59e0b;
+            box-shadow: 0 0 35px rgba(245, 158, 11, 0.45);
+            margin-bottom: 18px;
+            animation: pulseScale 1.4s ease-in-out infinite alternate;
+        }
+
+        .splash-title {
+            font-size: 38px;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .splash-sub {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 6px;
+        }
+
+        @keyframes pulseScale {
+            from { transform: scale(0.95); }
+            to { transform: scale(1.03); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(17, 24, 39, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 35px 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        .brand-logo-img {
+            width: 105px;
+            height: 105px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 3px solid #f59e0b;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+            background-color: #1e293b;
+        }
+
+        .brand-title {
+            font-size: 34px;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #fbbf24, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .brand-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        .wa-group .icon-box { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .wa-group:hover { border-color: #10b981; }
+
+        .insta .icon-box { background: rgba(225, 48, 108, 0.15); color: #e1306c; }
+        .insta:hover { border-color: #e1306c; }
+
+        .fb .icon-box { background: rgba(24, 119, 242, 0.15); color: #1877f2; }
+        .fb:hover { border-color: #1877f2; }
+
+        .arrow-icon {
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+
+        .link-btn:hover .arrow-icon {
+            transform: translateX(-4px);
+            color: #fff;
+        }
+
+        /* Sham Cash Section */
+        .shamcash-card {
+            margin-top: 22px;
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.25), rgba(16, 185, 129, 0.12));
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 20px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .sc-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #38bdf8;
+            margin-bottom: 4px;
+        }
+
+        .sc-name {
+            font-size: 14px;
+            color: #e2e8f0;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .sc-code-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .sc-code {
+            font-family: monospace;
+            font-size: 12px;
+            color: #cbd5e1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        .copy-btn {
+            background: #0284c7;
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .copy-btn:hover { background: #0369a1; }
+        .copy-btn.copied { background: #10b981; }
+
+        .qr-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .qr-action-btn {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.2s;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-show-qr {
+            background: rgba(56, 189, 248, 0.15);
+            color: #7dd3fc;
+        }
+        .btn-show-qr:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
+
+        .btn-download-qr {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #fff;
+            border: none;
+        }
+        .btn-download-qr:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* QR Modal Popup */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 25px;
+            max-width: 340px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.25s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .qr-wrapper {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 18px;
+            display: inline-block;
+            margin: 15px 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .modal-id {
+            font-family: monospace;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+            word-break: break-all;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الترحيب -->
+    <div class="welcome-splash" id="welcomeSplash">
+        <img src="rs.jpg" alt="شعار ليمار" class="splash-logo">
+        <div class="splash-title">ليمار</div>
+        <div class="splash-sub">أهلاً وسهلاً بكم</div>
+    </div>
+
+    <div class="container">
+        <img src="rs.jpg" alt="شعار محل ليمار" class="brand-logo-img">
+        <h1 class="brand-title">ليمار</h1>
+        <p class="brand-subtitle">أهلاً بكم في المنصة الرسمية لمحل ليمار</p>
+
+        <div class="links-list">
+            <!-- 1. تواصل واتساب مباشر -->
+            <a href="https://wa.me/message/P2RCWVTB7VB4L1" target="_blank" class="link-btn wa-group">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
+                    <span>تواصل معنا على الواتساب</span>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- 2. إنستغرام -->
+            <a href="https://www.instagram.com/rola__suleiman_trading?hvrq=MzE5MXdqYmZteGVs" target="_blank" class="link-btn insta">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-instagram"></i></div>
+                    <span>حساب الإنستغرام</span>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- 3. فيسبوك -->
+            <a href="https://www.facebook.com/share/1B6BdJ2TeE/" target="_blank" class="link-btn fb">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
+                    <span>صفحة الفيسبوك</span>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+        </div>
+
+        <!-- قسم الدفع عبر شام كاش -->
+        <div class="shamcash-card">
+            <div class="sc-header">
+                <i class="fas fa-wallet"></i>
+                <span>الدفع عبر شام كاش (Sham Cash)</span>
+            </div>
+            <div class="sc-name">أحمد أبونقطه</div>
+            
+            <!-- مربع نسخ الـ ID -->
+            <div class="sc-code-box">
+                <span class="sc-code" id="shamCode">3b927b004d77b90f9138f15aea286a2f</span>
+                <button class="copy-btn" id="copyBtn" onclick="copyShamCash()">
+                    <i class="far fa-copy"></i>
+                    <span id="copyText">نسخ ID</span>
+                </button>
+            </div>
+
+            <!-- أزرار عرض وتنزيل صورة QR -->
+            <div class="qr-actions">
+                <button class="qr-action-btn btn-show-qr" onclick="openQrModal()">
+                    <i class="fas fa-qrcode"></i>
+                    <span>عرض الباركود</span>
+                </button>
+                <button class="qr-action-btn btn-download-qr" onclick="downloadQrImage()">
+                    <i class="fas fa-download"></i>
+                    <span>تنزيل صورة QR</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            جميع الحقوق محفوظة © محل ليمار
+        </div>
+    </div>
+
+    <!-- نافذة عرض الباركود -->
+    <div class="modal-overlay" id="qrModal" onclick="closeQrModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeQrModal(event)"><i class="fas fa-times"></i></button>
+            <div style="color: #38bdf8; font-weight: 700; font-size: 16px;">باركود شام كاش</div>
+            
+            <div class="qr-wrapper" id="qrcodeContainer"></div>
+            
+            <div class="modal-name">أحمد أبونقطه</div>
+            <div class="modal-id">3b927b004d77b90f9138f15aea286a2f</div>
+            
+            <button class="qr-action-btn btn-download-qr" style="width: 100%; padding: 12px;" onclick="downloadQrImage()">
+                <i class="fas fa-download"></i>
+                <span>حفظ الصورة في الاستديو</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // إخفاء شاشة الترحيب تلقائياً بعد 1.8 ثانية
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('welcomeSplash').classList.add('hidden');
+            }, 1800);
+        });
+
+        const shamCashId = "3b927b004d77b90f9138f15aea286a2f";
+
+        const qr = new QRCode(document.getElementById("qrcodeContainer"), {
+            text: shamCashId,
+            width: 210,
+            height: 210,
+            colorDark : "#364f7c",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        function copyShamCash() {
+            const btn = document.getElementById('copyBtn');
+            const btnText = document.getElementById('copyText');
+
+            navigator.clipboard.writeText(shamCashId).then(() => {
+                btn.classList.add('copied');
+                btnText.innerText = 'تم النسخ!';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btnText.innerText = 'نسخ ID';
+                }, 2500);
+            });
+        }
+
+        function openQrModal() {
+            document.getElementById('qrModal').classList.add('active');
+        }
+
+        function closeQrModal(e) {
+            document.getElementById('qrModal').classList.remove('active');
+        }
+
+        function downloadQrImage() {
+            const qrCanvas = document.querySelector('#qrcodeContainer canvas');
+            if (!qrCanvas) return;
+
+            const exportCanvas = document.createElement('canvas');
+            const padding = 30;
+            exportCanvas.width = qrCanvas.width + (padding * 2);
+            exportCanvas.height = qrCanvas.height + (padding * 2);
+            
+            const ctx = exportCanvas.getContext('2d');
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+            ctx.drawImage(qrCanvas, padding, padding);
+
+            const link = document.createElement('a');
+            link.download = 'Lymar-ShamCash-QR.png';
+            link.href = exportCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+
+</body>
+</html>
