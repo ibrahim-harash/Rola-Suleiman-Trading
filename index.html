@@ -25,11 +25,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg-main: #18202c;
-            --card-bg: rgba(255, 255, 255, 0.06);
-            --card-border: rgba(226, 232, 240, 0.16);
-            --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
+            --bg-main: #080808;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa7c11;
+            --text-main: #ffffff;
+            --text-muted: #d6c7a9;
         }
 
         * {
@@ -42,9 +43,9 @@
         body {
             background-color: var(--bg-main);
             background-image: 
-                radial-gradient(circle at 20% 10%, rgba(148, 163, 184, 0.22) 0%, transparent 48%),
-                radial-gradient(circle at 80% 90%, rgba(71, 85, 105, 0.28) 0%, transparent 52%),
-                linear-gradient(160deg, #1e293b 0%, #111827 100%);
+                radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 82% 88%, rgba(170, 124, 17, 0.14) 0%, transparent 48%),
+                linear-gradient(160deg, #0f0d0a 0%, #060606 100%);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -132,19 +133,20 @@
             to { transform: scale(1.03); }
         }
 
-        /* الحاوية الرئيسية بألوان أفتح وأكثر حيوية وتناسقاً مع الفضي */
+        /* البطاقة الرئيسية بالأسود والذهبي الفاخر */
         .container {
             width: 100%;
             max-width: 440px;
-            background: linear-gradient(165deg, rgba(51, 65, 85, 0.55) 0%, rgba(30, 41, 59, 0.72) 100%);
+            background: linear-gradient(165deg, rgba(24, 20, 14, 0.92) 0%, rgba(10, 10, 10, 0.96) 100%);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(226, 232, 240, 0.22);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             border-radius: 28px;
             padding: 35px 24px;
             box-shadow: 
-                0 25px 50px -12px rgba(0, 0, 0, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+                0 25px 55px -12px rgba(0, 0, 0, 0.85),
+                0 0 30px rgba(212, 175, 55, 0.08),
+                inset 0 1px 0 rgba(243, 229, 171, 0.2);
             text-align: center;
         }
 
@@ -155,15 +157,15 @@
             border-radius: 50%;
             object-fit: cover;
             display: block;
-            border: 3px solid #e2e8f0;
-            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45), 0 0 20px rgba(226, 232, 240, 0.25);
-            background-color: #090a0d;
+            border: 2.5px solid #d4af37;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7), 0 0 22px rgba(212, 175, 55, 0.3);
+            background-color: #080808;
         }
 
         .brand-title {
             font-size: 27px;
             font-weight: 900;
-            background: linear-gradient(to bottom, #ffffff 30%, #e2e8f0 70%, #cbd5e1 100%);
+            background: linear-gradient(to bottom, #fff8dc 15%, #e6c25b 55%, #b8860b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 6px;
@@ -186,10 +188,10 @@
             align-items: center;
             justify-content: space-between;
             padding: 15px 20px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.07), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(212, 175, 55, 0.22);
             border-radius: 16px;
-            color: var(--text-main);
+            color: #fdfbf7;
             text-decoration: none;
             font-weight: 700;
             font-size: 16px;
@@ -200,9 +202,9 @@
 
         .link-btn:hover {
             transform: translateY(-3px);
-            background: rgba(255, 255, 255, 0.14);
-            border-color: rgba(255, 255, 255, 0.32);
-            box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.4);
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+            border-color: #d4af37;
+            box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.15);
         }
 
         .btn-content {
@@ -219,32 +221,33 @@
             justify-content: center;
             align-items: center;
             font-size: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.18);
         }
 
-        .wa-group .icon-box { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .wa-group .icon-box { background: rgba(16, 185, 129, 0.14); color: #34d399; }
         .wa-group:hover { border-color: #34d399; }
 
-        .insta .icon-box { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+        .insta .icon-box { background: rgba(225, 48, 108, 0.14); color: #fb7185; }
         .insta:hover { border-color: #fb7185; }
 
-        .fb .icon-box { background: rgba(59, 130, 246, 0.22); color: #60a5fa; }
+        .fb .icon-box { background: rgba(59, 130, 246, 0.14); color: #60a5fa; }
         .fb:hover { border-color: #60a5fa; }
 
         .arrow-icon {
-            color: var(--text-muted);
+            color: #d4af37;
             font-size: 14px;
             transition: transform 0.3s ease;
         }
 
         .link-btn:hover .arrow-icon {
             transform: translateX(-4px);
-            color: #fff;
+            color: #fff8dc;
         }
 
         .footer {
             margin-top: 28px;
             font-size: 12px;
-            color: #94a3b8;
+            color: #a39268;
         }
     </style>
 </head>
