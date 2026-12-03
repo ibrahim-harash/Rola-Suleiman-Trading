@@ -9,7 +9,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="رولا سليمان للتجارة">
     <meta property="og:title" content="رولا سليمان للتجارة | الروابط الرسمية">
-    <meta property="og:description" content="أهلاً بكم في المنصة الرسمية لرولا سليمان للتجارة - جميع روابط التواصل والدفع في مكان واحد">
+    <meta property="og:description" content="أهلاً بكم في المنصة الرسمية لرولا سليمان للتجارة - جميع روابط التواصل في مكان واحد">
     <meta property="og:url" content="https://ibrahim-harash.github.io/Rola-Suleiman/">
     <meta property="og:image" content="https://ibrahim-harash.github.io/Rola-Suleiman/rs.jpg">
     <meta property="og:image:secure_url" content="https://ibrahim-harash.github.io/Rola-Suleiman/rs.jpg">
@@ -22,7 +22,6 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         :root {
             --bg-dark: #090a0d;
@@ -213,180 +212,8 @@
             color: #fff;
         }
 
-        /* Sham Cash Section */
-        .shamcash-card {
-            margin-top: 22px;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(148, 163, 184, 0.04));
-            border: 1px solid rgba(203, 213, 225, 0.2);
-            border-radius: 20px;
-            padding: 18px;
-            text-align: center;
-        }
-
-        .sc-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-weight: 700;
-            font-size: 16px;
-            color: #e2e8f0;
-            margin-bottom: 4px;
-        }
-
-        .sc-name {
-            font-size: 14px;
-            color: #94a3b8;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .sc-code-box {
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px dashed rgba(203, 213, 225, 0.25);
-            border-radius: 12px;
-            padding: 10px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .sc-code {
-            font-family: monospace;
-            font-size: 12px;
-            color: #cbd5e1;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            direction: ltr;
-        }
-
-        .copy-btn {
-            background: #334155;
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 7px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.2s;
-            flex-shrink: 0;
-        }
-
-        .copy-btn:hover { background: #475569; }
-        .copy-btn.copied { background: #10b981; border-color: #10b981; }
-
-        .qr-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .qr-action-btn {
-            flex: 1;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            transition: all 0.2s;
-            border: 1px solid rgba(203, 213, 225, 0.25);
-        }
-
-        .btn-show-qr {
-            background: rgba(255, 255, 255, 0.08);
-            color: #e2e8f0;
-        }
-        .btn-show-qr:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
-
-        .btn-download-qr {
-            background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
-            color: #090a0d;
-            border: none;
-        }
-        .btn-download-qr:hover { opacity: 0.92; transform: translateY(-1px); }
-
-        /* QR Modal Popup */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 20px;
-        }
-
-        .modal-overlay.active { display: flex; }
-
-        .modal-box {
-            background: #14171f;
-            border: 1px solid rgba(203, 213, 225, 0.2);
-            border-radius: 24px;
-            padding: 25px;
-            max-width: 340px;
-            width: 100%;
-            text-align: center;
-            position: relative;
-            animation: popIn 0.25s ease-out;
-        }
-
-        @keyframes popIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: #fff;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .qr-wrapper {
-            background: #ffffff;
-            padding: 16px;
-            border-radius: 18px;
-            display: inline-block;
-            margin: 15px 0;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .modal-name {
-            font-size: 15px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-
-        .modal-id {
-            font-family: monospace;
-            font-size: 11px;
-            color: #9ca3af;
-            margin-bottom: 16px;
-            word-break: break-all;
-        }
-
         .footer {
-            margin-top: 25px;
+            margin-top: 28px;
             font-size: 12px;
             color: #6b7280;
         }
@@ -435,56 +262,8 @@
             </a>
         </div>
 
-        <!-- قسم الدفع عبر شام كاش -->
-        <div class="shamcash-card">
-            <div class="sc-header">
-                <i class="fas fa-wallet"></i>
-                <span>الدفع عبر شام كاش (Sham Cash)</span>
-            </div>
-            <div class="sc-name">أحمد أبونقطه</div>
-            
-            <!-- مربع نسخ الـ ID -->
-            <div class="sc-code-box">
-                <span class="sc-code" id="shamCode">3b927b004d77b90f9138f15aea286a2f</span>
-                <button class="copy-btn" id="copyBtn" onclick="copyShamCash()">
-                    <i class="far fa-copy"></i>
-                    <span id="copyText">نسخ ID</span>
-                </button>
-            </div>
-
-            <!-- أزرار عرض وتنزيل صورة QR -->
-            <div class="qr-actions">
-                <button class="qr-action-btn btn-show-qr" onclick="openQrModal()">
-                    <i class="fas fa-qrcode"></i>
-                    <span>عرض الباركود</span>
-                </button>
-                <button class="qr-action-btn btn-download-qr" onclick="downloadQrImage()">
-                    <i class="fas fa-download"></i>
-                    <span>تنزيل صورة QR</span>
-                </button>
-            </div>
-        </div>
-
         <div class="footer">
             جميع الحقوق محفوظة © رولا سليمان للتجارة
-        </div>
-    </div>
-
-    <!-- نافذة عرض الباركود -->
-    <div class="modal-overlay" id="qrModal" onclick="closeQrModal(event)">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <button class="close-modal" onclick="closeQrModal(event)"><i class="fas fa-times"></i></button>
-            <div style="color: #e2e8f0; font-weight: 700; font-size: 16px;">باركود شام كاش</div>
-            
-            <div class="qr-wrapper" id="qrcodeContainer"></div>
-            
-            <div class="modal-name">أحمد أبونقطه</div>
-            <div class="modal-id">3b927b004d77b90f9138f15aea286a2f</div>
-            
-            <button class="qr-action-btn btn-download-qr" style="width: 100%; padding: 12px;" onclick="downloadQrImage()">
-                <i class="fas fa-download"></i>
-                <span>حفظ الصورة في الاستديو</span>
-            </button>
         </div>
     </div>
 
@@ -495,61 +274,6 @@
                 document.getElementById('welcomeSplash').classList.add('hidden');
             }, 1800);
         });
-
-        const shamCashId = "3b927b004d77b90f9138f15aea286a2f";
-
-        const qr = new QRCode(document.getElementById("qrcodeContainer"), {
-            text: shamCashId,
-            width: 210,
-            height: 210,
-            colorDark : "#1e293b",
-            colorLight : "#ffffff",
-            correctLevel : QRCode.CorrectLevel.H
-        });
-
-        function copyShamCash() {
-            const btn = document.getElementById('copyBtn');
-            const btnText = document.getElementById('copyText');
-
-            navigator.clipboard.writeText(shamCashId).then(() => {
-                btn.classList.add('copied');
-                btnText.innerText = 'تم النسخ!';
-                setTimeout(() => {
-                    btn.classList.remove('copied');
-                    btnText.innerText = 'نسخ ID';
-                }, 2500);
-            });
-        }
-
-        function openQrModal() {
-            document.getElementById('qrModal').classList.add('active');
-        }
-
-        function closeQrModal(e) {
-            document.getElementById('qrModal').classList.remove('active');
-        }
-
-        function downloadQrImage() {
-            const qrCanvas = document.querySelector('#qrcodeContainer canvas');
-            if (!qrCanvas) return;
-
-            const exportCanvas = document.createElement('canvas');
-            const padding = 30;
-            exportCanvas.width = qrCanvas.width + (padding * 2);
-            exportCanvas.height = qrCanvas.height + (padding * 2);
-            
-            const ctx = exportCanvas.getContext('2d');
-            ctx.fillStyle = "#ffffff";
-            ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
-            ctx.drawImage(qrCanvas, padding, padding);
-
-            const link = document.createElement('a');
-            link.download = 'Rola-Suleiman-ShamCash-QR.png';
-            link.href = exportCanvas.toDataURL('image/png');
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
     </script>
 
 </body>
